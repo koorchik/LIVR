@@ -6,6 +6,30 @@ local livr   = require 'LIVR'
 local lfs    = require 'lfs'
 local dkjson = require 'dkjson'
 
+local null
+if livr.json then
+    null = io.stderr
+    livr.json.null = null
+    livr.json.is_array = function (data)
+        if type(data) == 'table' then
+            local mt = getmetatable(data)
+            if not mt or mt.__jsontype == 'array' then
+                return true
+            end
+        end
+        return false
+    end
+    livr.json.is_object = function (data)
+        if type(data) == 'table' then
+            local mt = getmetatable(data)
+            if not mt or mt.__jsontype == 'object' then
+                return true
+            end
+        end
+        return false
+    end
+end
+
 local suite_dir = os.getenv('TEST_SUITE_DIR') or '../../test_suite'
 local suites = { 'positive', 'negative', 'aliases_positive', 'aliases_negative' }
 -- LIVR 2.5: schemas that must not build
@@ -16,7 +40,7 @@ local function read_json (dir, name)
     if not f then return nil end
     local content = f:read('*a')
     f:close()
-    local data = assert(dkjson.decode(content))  -- one value: decode also returns a position
+    local data = assert(dkjson.decode(content, 1, null))  -- one value: decode also returns a position
     return data
 end
 
