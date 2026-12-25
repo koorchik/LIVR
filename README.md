@@ -53,10 +53,10 @@ LIVR is a specification for describing data validation rules as plain data. Writ
 |---|---|---|---|---|
 | JavaScript | [koorchik/js-validator-livr](https://github.com/koorchik/js-validator-livr), [docs](https://js.livr-spec.org) | [npm: `livr`](https://www.npmjs.com/package/livr) | 2.5 | [@koorchik](https://github.com/koorchik) |
 | Perl | [koorchik/Validator-LIVR](https://github.com/koorchik/Validator-LIVR) | [CPAN: `Validator::LIVR`](https://metacpan.org/pod/Validator::LIVR) | 2.5 | [@koorchik](https://github.com/koorchik) |
-| PHP | [WebbyLab/php-validator-livr](https://github.com/WebbyLab/php-validator-livr) | [Packagist: `validator/livr`](https://packagist.org/packages/validator/livr) | 2.0 | [@WebbyLab](https://github.com/WebbyLab) |
+| PHP | [WebbyLab/php-validator-livr](https://github.com/WebbyLab/php-validator-livr) | [Packagist: `validator/livr`](https://packagist.org/packages/validator/livr) | 2.5 | [@WebbyLab](https://github.com/WebbyLab) |
 | Python | [asholok/python-validator-livr](https://github.com/asholok/python-validator-livr) | [PyPI: `LIVR`](https://pypi.org/project/LIVR/) | 2.0 | [@asholok](https://github.com/asholok) |
 | Go | [k33nice/go-livr](https://github.com/k33nice/go-livr) | [Go: `github.com/k33nice/go-livr`](https://pkg.go.dev/github.com/k33nice/go-livr) | 2.0 | [@k33nice](https://github.com/k33nice) |
-| Java | [vlbaluk/java-validator-livr](https://github.com/vlbaluk/java-validator-livr) | [Maven Central: `io.github.vlbaluk:validator-livr`](https://central.sonatype.com/artifact/io.github.vlbaluk/validator-livr) | 2.0 | [@vlbaluk](https://github.com/vlbaluk) |
+| Java | [vlbaluk/java-validator-livr](https://github.com/vlbaluk/java-validator-livr) | [Maven Central: `io.github.vlbaluk:validator-livr`](https://central.sonatype.com/artifact/io.github.vlbaluk/validator-livr) | 2.5 | [@vlbaluk](https://github.com/vlbaluk) |
 | Ruby | [fuksito/ruby-livr](https://github.com/fuksito/ruby-livr) | [RubyGems: `ruby-livr`](https://rubygems.org/gems/ruby-livr) | 2.0 | [@fuksito](https://github.com/fuksito) |
 | Erlang (Liver) | [erlangbureau/liver](https://github.com/erlangbureau/liver) | [Hex: `liver`](https://hex.pm/packages/liver) | 2.0 | [@erlangbureau](https://github.com/erlangbureau) |
 | Erlang (Olifer) | [Prots/olifer](https://github.com/Prots/olifer) | — | 2.0 | [@Prots](https://github.com/Prots) |

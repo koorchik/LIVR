@@ -92,7 +92,8 @@ green badge. Notes for the cases of the 2.5 suite go under `cases_2.5`, because
 the two suites have different case names. `testSuite.cases`
 maps every case to a hash of its files, so the next run can tell which cases changed.
 When an implementation couldn't be installed, its last successful run is carried over
-from the previous results into `lastSuccessful`.
+from the previous results into `lastSuccessful`. When its CI job never started (GitHub
+cancels the Swift job if no macOS machine is free), the previous results are kept.
 
 The site publishes the merged file as
 [livr-spec.org/conformance.json](https://livr-spec.org/conformance.json).

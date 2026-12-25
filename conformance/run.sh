@@ -31,7 +31,7 @@ image_for() {
     case "$1" in
         js)            echo "node:24-slim" ;;
         perl)          echo "perl:5.40" ;;
-        raku)          echo "rakudo-star:2024.02" ;;  # LIVR 2.1.0 no longer compiles on current Rakudo
+        raku)          echo "rakudo-star:2026.09-bookworm" ;;
         php)           echo "composer:2" ;;
         python)        echo "python:3.13-slim" ;;
         erlang-liver)  echo "erlang:27" ;;

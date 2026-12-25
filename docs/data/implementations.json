@@ -43,7 +43,7 @@
       "name": "validator/livr",
       "url": "https://packagist.org/packages/validator/livr"
     },
-    "spec": "2.0",
+    "spec": "2.5",
     "maintainer": {
       "name": "WebbyLab",
       "url": "https://github.com/WebbyLab"
@@ -91,7 +91,7 @@
       "name": "io.github.vlbaluk:validator-livr",
       "url": "https://central.sonatype.com/artifact/io.github.vlbaluk/validator-livr"
     },
-    "spec": "2.0",
+    "spec": "2.5",
     "maintainer": {
       "name": "vlbaluk",
       "url": "https://github.com/vlbaluk"
