@@ -8,6 +8,8 @@
 // conformance.json of the previous run (published on livr-spec.org): when an implementation
 // can't be installed now, its last successful run is carried over from it, so that
 // issues.mjs still has something to compare the next run with.
+// An implementation without any result file (its CI job never started, for example because no
+// macOS machine was free for swift) keeps the results of the previous run.
 // When GITHUB_STEP_SUMMARY is set, a Markdown table is appended to it.
 //
 // Results of the LIVR 2.5 suite (<id>.v2.5.json, SUITE=2.5 conformance/run.sh) go to
@@ -50,6 +52,16 @@ function findResultFiles(dir) {
     return files;
 }
 
+// Attaches the notes of notes.json. The suites have their own case names, so each has its own notes
+function withNotes(result, is25) {
+    const extra = notes[result.id] || {};
+    const caseNotes = (is25 ? extra['cases_2.5'] : extra.cases) || {};
+    const failures = (result.failures || []).map(({ note, ...f }) =>
+        caseNotes[f.case] ? { ...f, note: caseNotes[f.case] } : f
+    );
+    return { ...result, notes: extra.notes || [], failures };
+}
+
 const results = {};
 const results25 = {};
 for (const file of findResultFiles(resultsDir).sort()) {
@@ -62,16 +74,21 @@ for (const file of findResultFiles(resultsDir).sort()) {
     }
     if (!result || typeof result.id !== 'string') continue;
 
-    const extra = notes[result.id] || {};
-    const is25 = file.endsWith('.v2.5.json');
-    // The suites have their own case names, so each has its own notes
-    const caseNotes = (is25 ? extra['cases_2.5'] : extra.cases) || {};
-    result.notes = extra.notes || [];
-    result.failures = (result.failures || []).map(f =>
-        caseNotes[f.case] ? { ...f, note: caseNotes[f.case] } : f
+    if (file.endsWith('.v2.5.json')) results25[result.id] = withNotes(result, true);
+    else results[result.id] = withNotes(result, false);
+}
+
+if (previous) {
+    const implementations = JSON.parse(
+        fs.readFileSync(path.join(here, '..', 'docs', 'data', 'implementations.json'), 'utf8')
     );
-    if (is25) results25[result.id] = result;
-    else results[result.id] = result;
+    for (const { id } of implementations) {
+        if (results[id] || results25[id] || !previous.results?.[id]) continue;
+        results[id] = withNotes(previous.results[id], false);
+        const run25 = previous.suites?.['2.5']?.results?.[id];
+        if (run25) results25[id] = withNotes(run25, true);
+        console.log(`${id}: no results, keeping the ones of the previous run (${previous.generatedAt})`);
+    }
 }
 
 const lastSuccessful = {};

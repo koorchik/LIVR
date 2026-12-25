@@ -97,7 +97,9 @@ jobs:
           path: docs/.vitepress/dist
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    # Without a status function GitHub skips the job when any job before it, not just "build", didn't
+    # succeed: the swift runner of the conformance workflow is cancelled when no macOS machine is free
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:

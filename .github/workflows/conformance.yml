@@ -17,6 +17,8 @@ jobs:
     # livr-swift-validator only builds against Apple's Foundation.
     runs-on: ${{ matrix.id == 'swift' && 'macos-latest' || 'ubuntu-latest' }}
     timeout-minutes: 30
+    # GitHub cancels the job when it finds no free macOS machine in 15 minutes
+    continue-on-error: ${{ matrix.id == 'swift' }}
     strategy:
       fail-fast: false
       matrix:
