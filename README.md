@@ -60,7 +60,7 @@ LIVR is a specification for describing data validation rules as plain data. Writ
 | Ruby | [fuksito/ruby-livr](https://github.com/fuksito/ruby-livr) | [RubyGems: `ruby-livr`](https://rubygems.org/gems/ruby-livr) | 2.0 | [@fuksito](https://github.com/fuksito) |
 | Erlang (Liver) | [erlangbureau/liver](https://github.com/erlangbureau/liver) | [Hex: `liver`](https://hex.pm/packages/liver) | 2.0 | [@erlangbureau](https://github.com/erlangbureau) |
 | Erlang (Olifer) | [Prots/olifer](https://github.com/Prots/olifer) | — | 2.0 | [@Prots](https://github.com/Prots) |
-| Lua | [fperrad/lua-LIVR](https://framagit.org/fperrad/lua-LIVR) | [LuaRocks: `lua-livr`](https://luarocks.org/modules/fperrad/lua-livr) | 2.0 | [@fperrad](https://framagit.org/fperrad) |
+| Lua | [fperrad/lua-LIVR](https://framagit.org/fperrad/lua-LIVR) | [LuaRocks: `lua-livr`](https://luarocks.org/modules/fperrad/lua-livr) | 2.5 | [@fperrad](https://framagit.org/fperrad) |
 | Raku | [koorchik/perl6-livr](https://github.com/koorchik/perl6-livr) | [raku.land: `LIVR`](https://raku.land/cpan:KOORCHIK/LIVR) | 2.5 | [@koorchik](https://github.com/koorchik) |
 | Swift | [olxbr/livr-swift-validator](https://github.com/olxbr/livr-swift-validator) | [CocoaPods: `Livr`](https://cocoapods.org/pods/Livr) | 2.0 | [@olxbr](https://github.com/olxbr) |
 | Dart | [koorchik/dart-livr](https://github.com/koorchik/dart-livr) | [pub.dev: `livr`](https://pub.dev/packages/livr) | 2.5 | [@koorchik](https://github.com/koorchik) |
