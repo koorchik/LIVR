@@ -153,7 +153,7 @@
       "name": "lua-livr",
       "url": "https://luarocks.org/modules/fperrad/lua-livr"
     },
-    "spec": "2.0",
+    "spec": "2.5",
     "maintainer": {
       "name": "fperrad",
       "url": "https://framagit.org/fperrad"
