@@ -38,7 +38,7 @@ image_for() {
         erlang-olifer) echo "erlang:29" ;;
         java)          echo "maven:3-eclipse-temurin-21" ;;
         ruby)          echo "ruby:4.0" ;;
-        lua)           echo "alpine:3.20" ;;
+        lua)           echo "alpine:3.25" ;;
         go)            echo "golang:1.23" ;;
         swift)         echo "swift:5.10" ;;
         dart)          echo "dart:3" ;;
