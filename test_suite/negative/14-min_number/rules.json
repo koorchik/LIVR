@@ -8,5 +8,9 @@
     "value_is_hash":        { "min_number": 10 },
     "value_is_empty_hash":  { "min_number": 10 },
     "value_is_array":       { "min_number": 10 },
-    "value_is_empty_array": { "min_number": 10 }
+    "value_is_empty_array": { "min_number": 10 },
+
+    "value_is_nan_string": { "min_number": 10 },
+    "value_is_infinity_string": { "min_number": 10 },
+    "value_is_negative_infinity_string": { "min_number": 10 }
 }

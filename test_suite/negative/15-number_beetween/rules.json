@@ -9,5 +9,9 @@
     "value_is_hash":        { "number_between": [10,20] },
     "value_is_empty_hash":  { "number_between": [10,20] },
     "value_is_array":       { "number_between": [10,20] },
-    "value_is_empty_array": { "number_between": [10,20] }
+    "value_is_empty_array": { "number_between": [10,20] },
+
+    "value_is_nan_string": { "number_between": [10,20] },
+    "value_is_infinity_string": { "number_between": [10,20] },
+    "value_is_negative_infinity_string": { "number_between": [10,20] }
 }
