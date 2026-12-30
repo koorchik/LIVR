@@ -22,7 +22,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [js, perl, raku, php, python, erlang-liver, erlang-olifer, java, ruby, lua, go, swift, dart, rust]
+        # Not swift in pull requests: a free macOS machine is often missing, which fails the whole run.
+        # conformance/merge.mjs takes its previous results
+        id: ${{ fromJSON(github.event_name == 'pull_request'
+          && '["js","perl","raku","php","python","erlang-liver","erlang-olifer","java","ruby","lua","go","dart","rust"]'
+          || '["js","perl","raku","php","python","erlang-liver","erlang-olifer","java","ruby","lua","go","swift","dart","rust"]') }}
     steps:
       - uses: actions/checkout@v7
 

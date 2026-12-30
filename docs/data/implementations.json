@@ -137,7 +137,7 @@
     "name": "Olifer",
     "logo": "/assets/languages/erlang.png",
     "repo": "https://github.com/Prots/olifer",
-    "spec": "2.0",
+    "spec": "2.5",
     "maintainer": {
       "name": "Prots",
       "url": "https://github.com/Prots"
