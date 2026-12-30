@@ -65,33 +65,27 @@ local function show (value)
 end
 
 -- LIVR 2.5: options.json {"now": "..."} is the current time for the bounds today, yesterday and
--- tomorrow. lua-LIVR reads os.time(), so it is replaced while the case runs, like in lua-LIVR's own
+-- tomorrow. lua-LIVR reads os.date(), so it is replaced while the case runs, like in lua-LIVR's own
 -- test/11-livr_test_suite_2_5.lua, and restored after it
-local os_time = os.time
-
-local function parse_now (now)
-    local year, month, day, hour, min, sec = tostring(now):match'^(%d+)%-(%d+)%-(%d+)T(%d+):(%d+):(%d+)Z$'
-    if not year then error('options.json: a wrong "now": ' .. show(now)) end
-    year, month, day = tonumber(year), tonumber(month), tonumber(day)
-    if month <= 2 then
-        year = year - 1
-        month = month + 12
-    end
-    -- days since 1970-01-01
-    local days = 365 * year + math.floor(year / 4) - math.floor(year / 100) + math.floor(year / 400)
-               + math.floor((153 * (month - 3) + 2) / 5) + day - 719469
-    return ((days * 24 + tonumber(hour)) * 60 + tonumber(min)) * 60 + tonumber(sec)
-end
+local os_date = os.date
 
 local function with_clock (options, fn, ...)
     if type(options) ~= 'table' or options.now == nil then return fn(...) end
-    local epoch = parse_now(options.now)
-    os.time = function (t)  -- luacheck: ignore 122
-        if t then return os_time(t) end
-        return epoch
+    local year, month, day, hour, min, sec = string.match(options.now, '^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)Z$')
+    local now = {
+        year  = tonumber(year),
+        month = tonumber(month),
+        day   = tonumber(day),
+        hour  = tonumber(hour),
+        min   = tonumber(min),
+        sec   = tonumber(sec),
+    }
+    os.date = function (format, time)  -- luacheck: ignore 122
+        if time then return os_date(format, time) end
+        return now
     end
     local ok, message = pcall(fn, ...)
-    os.time = os_time       -- luacheck: ignore 122
+    os.date = os_date       -- luacheck: ignore 122
     if not ok then error(message, 0) end
     return message
 end
