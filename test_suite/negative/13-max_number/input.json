@@ -8,5 +8,9 @@
     "value_is_hash":        {"test": 1},
     "value_is_empty_hash":  {},
     "value_is_array":       ["test", 1],
-    "value_is_empty_array": []
+    "value_is_empty_array": [],
+
+    "value_is_nan_string": "NaN",
+    "value_is_infinity_string": "Infinity",
+    "value_is_negative_infinity_string": "-Infinity"
 }
